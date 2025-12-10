@@ -1,0 +1,15 @@
+# service-api-external.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: devcalc-api-external
+  namespace: tp2
+spec:
+  type: NodePort # Expõe a porta 30003
+  selector:
+    app: devcalc-api # Rótulo do seu Deployment (DevCalc API)
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7000 # Porta do Container DevCalc API
+      nodePort: 30003 # Porta externa fixa (Requisito)

@@ -1,0 +1,29 @@
+# CONTEÚDO CORRIGIDO PARA O ARQUIVO pod-nginx-busybox.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-busybox-pod
+  labels:
+    app: multi-container-app
+spec:
+  containers:
+    - name: nginx-container
+      image: nginx:1.29.3-alpine-slim
+      ports:
+        - containerPort: 80
+          name: http-port
+    - name: busybox-container
+      image: busybox
+      env:
+        - name: USER
+          value: "root"
+        - name: PASSWORD
+          value: "123456"
+      command: ["/bin/sh", "-c"]
+      args:
+        - while true; do
+          echo "$(date) - Requisitando Nginx na porta 80...";
+          wget -O - http://localhost:80;
+          echo "---";
+          sleep 10;
+          done;

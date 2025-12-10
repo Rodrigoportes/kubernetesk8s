@@ -1,0 +1,15 @@
+# service-nginx-internal.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-internal-service
+  namespace: tp2
+spec:
+  type: ClusterIP # Fica exposto apenas no Cluster
+  selector:
+    app: multi-container-app # Rótulo do Pod Nginx (Item 1)
+  ports:
+    - name: http-8081
+      protocol: TCP
+      port: 8081 # Porta do Service
+      targetPort: 80 # Porta do Container Nginx

@@ -1,0 +1,35 @@
+# Crie o arquivo: devcalc-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devcalc-api-deployment
+  namespace: tp2
+spec:
+  replicas: 2 # Requisito: 2 réplicas iniciais
+  selector:
+    matchLabels:
+      app: devcalc-api
+  template:
+    metadata:
+      labels:
+        app: devcalc-api
+    spec:
+      containers:
+        - name: devcalc-api-container
+          image: rodrigopotes/devcalc-api:latest
+          ports:
+            - containerPort: 7000
+
+          # PROBE DE VITALIDADE (Liveness Probe)
+          livenessProbe:
+            tcpSocket: # Verifique apenas se a porta 7000 está aberta
+              port: 7000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+
+          # PROBE DE PRONTIDÃO (Readiness Probe)
+          readinessProbe:
+            tcpSocket: # Verifique apenas se a porta 7000 está aberta
+              port: 7000
+            initialDelaySeconds: 5
+            periodSeconds: 10
